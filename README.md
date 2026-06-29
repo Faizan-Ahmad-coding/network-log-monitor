@@ -290,40 +290,25 @@ YYYY-MM-DD HH:MM:SS, SourceIP, DestIP, EventType, StatusCode, Message
 
 ## OOP Design
 
-| Class                 | Responsibility                                              |
-| --------------------- | ----------------------------------------------------------- |
-| `NetworkLog`          | Data struct for a single log entry                          |
-| `Alert`               | Data struct for a generated security alert                  |
-| `AnalysisStats`       | Data struct for aggregated analysis results                 |
-| `Config`              | Loads and stores all configurable thresholds and rules      |
-| `Utils`               | Static helpers: string split/trim, timestamp parse, ID gen  |
-| `LogParser`           | Parses log files (single or multi-threaded)                 |
-| `Analyzer`            | Computes statistics and distributions from parsed logs      |
-| `ThreatDetector`      | Runs 5 parallel detection modules, returns sorted alerts    |
-| `SearchEngine`        | IP/time/event search and suspicious/error filtering         |
-| `ReportGenerator`     | Exports text reports and CSV files                          |
-| `SampleDataGenerator` | Creates synthetic log data with embedded attack scenarios   |
-| `Dashboard`           | CLI menu loop — orchestrates all components                 |
+| Class                 | Responsibility                                             |
+| --------------------- | ---------------------------------------------------------- |
+| `NetworkLog`          | Data struct for a single log entry                         |
+| `Alert`               | Data struct for a generated security alert                 |
+| `AnalysisStats`       | Data struct for aggregated analysis results                |
+| `Config`              | Loads and stores all configurable thresholds and rules     |
+| `Utils`               | Static helpers: string split/trim, timestamp parse, ID gen |
+| `LogParser`           | Parses log files (single or multi-threaded)                |
+| `Analyzer`            | Computes statistics and distributions from parsed logs     |
+| `ThreatDetector`      | Runs 5 parallel detection modules, returns sorted alerts   |
+| `SearchEngine`        | IP/time/event search and suspicious/error filtering        |
+| `ReportGenerator`     | Exports text reports and CSV files                         |
+| `SampleDataGenerator` | Creates synthetic log data with embedded attack scenarios  |
+| `Dashboard`           | CLI menu loop — orchestrates all components                |
 
 **Principles used:** Encapsulation, single-responsibility classes, STL (`vector`, `map`, `unordered_map`, `set`), multi-threading (`std::thread`, `std::mutex`)
 
 ---
 
-## Evaluation Criteria Mapping
-
-| Criteria            | Weight | Implementation                                                        |
-| ------------------- | ------ | --------------------------------------------------------------------- |
-| OOP Design          | 30%    | 12 classes with encapsulation, constructors, static utilities         |
-| Functionality       | 25%    | All 7 feature modules fully implemented                               |
-| Multi-threading     | 20%    | Parallel log parsing + 5 concurrent threat detection threads          |
-| Code Clarity        | 10%    | Modular classes, consistent naming, section comments                  |
-| Error Handling      | 10%    | Try/catch on all file ops, invalid log entries marked and counted     |
-| Reporting System    | 5%     | 3 export formats: full text report, logs CSV, alerts CSV              |
-
----
-
 ## Author
 
-**Name:** Faizan Ahmad  
-**Internship Program:** Teyzix Core — June Batch  
-**Task:** CPP-INT-2 — Network Monitoring & Log Analysis System (CLI + Multi-threading)
+**Name:** Faizan Ahmad
